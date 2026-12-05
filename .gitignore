@@ -1,0 +1,31 @@
+# Telemetry endpoint and local overrides never enter the repo.
+.env
+.env.*
+
+# Gradle / Kotlin build state.
+.gradle/
+.gradle-user/
+build/
+.kotlin/
+out/
+*.hprof
+
+# Local machine paths and IDE state, never shared.
+local.properties
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# The isolated IDE instance used by runIde: config, plugins, system, logs. Rebuilt, never committed.
+.intellijPlatform/
+captures/
+
+# Editor and OS noise.
+.DS_Store
+._*
+Thumbs.db
+*.log
+*.swp
+*.swo
+*~

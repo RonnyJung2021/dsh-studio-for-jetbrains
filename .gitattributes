@@ -1,0 +1,17 @@
+# BUILD-08: one line ending in the repository, whatever the developer's OS does.
+* text=auto eol=lf
+
+# Windows launchers must keep CRLF to stay runnable from cmd.exe.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary artifacts are never normalized.
+*.jar binary
+*.zip binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.class binary

@@ -1,0 +1,84 @@
+<idea-plugin>
+    <id>dev.dshstudio.jetbrains</id>
+    <name>dsh-studio-for-jetbrains</name>
+    <vendor>dsh-studio-for-jetbrains</vendor>
+    <description><![CDATA[dsh-studio-for-jetbrains runs DeepSeek Harness (DSH) inside JetBrains IDEs. 在 JetBrains IDE 里运行 DeepSeek Harness（DSH）。面板就是 DSH 自己的 Web 界面，装在 IDE 的 JCEF 里；右键把文件、文件夹或选区作为引用加入 DSH 会话，回答里的文件链接会回到 IDE 打开并定位到行。非官方社区项目，与 DeepSeek 无隶属关系。引擎以当前用户身份运行，权限等同在终端里直接跑 DSH。]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <!-- Without this module the JCEF classes do not compile, and the error never says so. -->
+    <depends>com.intellij.modules.jcef</depends>
+
+    <resource-bundle>messages.DshBundle</resource-bundle>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Activated when a project opens; starts the engine only when the setting asks for it. -->
+        <postStartupActivity implementation="dev.dshstudio.jetbrains.DshStartupActivity"/>
+
+        <applicationService serviceImplementation="dev.dshstudio.jetbrains.settings.DshSettings"/>
+        <applicationService serviceImplementation="dev.dshstudio.jetbrains.DshShutdownHook"/>
+        <projectService serviceImplementation="dev.dshstudio.jetbrains.log.DshLogService"/>
+        <projectService serviceImplementation="dev.dshstudio.jetbrains.telemetry.DshTelemetryService"/>
+        <projectService serviceImplementation="dev.dshstudio.jetbrains.session.DshSessionService"/>
+        <projectService serviceImplementation="dev.dshstudio.jetbrains.editor.DshPanelHost"/>
+
+        <!-- getId() in the class must match this id; the platform news the class itself. -->
+        <applicationConfigurable groupId="tools"
+                                 id="dev.dshstudio.jetbrains.settings"
+                                 displayName="DSH"
+                                 instance="dev.dshstudio.jetbrains.settings.DshSettingsConfigurable"/>
+
+        <!-- 主面板是编辑器里的一个页签：假文件 + 自定义编辑器；不再是右侧工具窗。 -->
+        <fileEditorProvider id="dsh-panel-editor"
+                            implementation="dev.dshstudio.jetbrains.editor.DshPanelFileEditorProvider"/>
+
+        <toolWindow id="DshLog"
+                    anchor="bottom"
+                    secondary="true"
+                    factoryClass="dev.dshstudio.jetbrains.ui.DshLogToolWindowFactory"/>
+
+        <statusBarWidgetFactory id="DshStatus"
+                                implementation="dev.dshstudio.jetbrains.ui.DshStatusBarWidgetFactory"/>
+
+        <notificationGroup id="Dsh.notifications" displayType="BALLOON" bundle="messages.DshBundle" key="group.dsh"/>
+    </extensions>
+
+    <applicationListeners>
+        <listener class="dev.dshstudio.jetbrains.DshAppShutdownListener"
+                  topic="com.intellij.ide.AppLifecycleListener"/>
+    </applicationListeners>
+
+    <actions>
+        <group id="Dsh.ToolsMenu" text="dsh-studio-for-jetbrains" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+
+            <action id="Dsh.OpenPanel" class="dev.dshstudio.jetbrains.actions.DshOpenPanelAction" text="action.open"/>
+            <action id="Dsh.Start" class="dev.dshstudio.jetbrains.actions.DshStartAction" text="action.start"/>
+            <action id="Dsh.Stop" class="dev.dshstudio.jetbrains.actions.DshStopAction" text="action.stop"/>
+            <action id="Dsh.Restart" class="dev.dshstudio.jetbrains.actions.DshRestartAction" text="action.restart"/>
+            <action id="Dsh.Reload" class="dev.dshstudio.jetbrains.actions.DshReloadAction" text="action.reload"/>
+            <action id="Dsh.OpenExternal" class="dev.dshstudio.jetbrains.actions.DshOpenExternalAction" text="action.openExternal"/>
+            <separator/>
+            <action id="Dsh.ShowLogs" class="dev.dshstudio.jetbrains.actions.DshShowLogsAction" text="action.showLogs"/>
+            <action id="Dsh.Diagnose" class="dev.dshstudio.jetbrains.actions.DshDiagnoseAction" text="action.diagnose"/>
+        </group>
+
+        <!-- 只给面板按钮用，不进菜单。 -->
+        <action id="Dsh.Recheck" class="dev.dshstudio.jetbrains.actions.DshRecheckAction" text="panel.button.recheck"/>
+        <action id="Dsh.OpenNodeSite" class="dev.dshstudio.jetbrains.actions.DshOpenNodeSiteAction" text="panel.button.nodeSite"/>
+        <action id="Dsh.CopyInstallCommand" class="dev.dshstudio.jetbrains.actions.DshCopyInstallCommandAction" text="panel.button.copyCommand"/>
+        <action id="Dsh.OpenSettings" class="dev.dshstudio.jetbrains.actions.DshOpenSettingsAction" text="panel.button.settings"/>
+
+        <!-- Visibility is computed in update(); the xml only says where the actions hang. -->
+        <action id="Dsh.AddToSession" class="dev.dshstudio.jetbrains.actions.DshAddToSessionAction" text="action.addToSession">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorTabPopupMenu" anchor="last"/>
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+
+        <action id="Dsh.AddToNewSession" class="dev.dshstudio.jetbrains.actions.DshAddToNewSessionAction" text="action.addToNewSession">
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+            <add-to-group group-id="EditorTabPopupMenu" anchor="last"/>
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+        </action>
+    </actions>
+</idea-plugin>
