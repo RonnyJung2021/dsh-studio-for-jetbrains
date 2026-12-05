@@ -112,10 +112,10 @@ intellijPlatform {
 
     pluginConfiguration {
         id = "dev.dshstudio.jetbrains"
-        name = "dsh-studio-for-jetbrains"
+        name = "DSH Studio"
         version = "0.1.0"
         vendor {
-            name = "dsh-studio-for-jetbrains"
+            name = "ronny2021"
         }
         description = "dsh-studio-for-jetbrains runs DeepSeek Harness (DSH) inside JetBrains IDEs. 在 JetBrains IDE 里运行 DeepSeek Harness（DSH）。面板就是 DSH 自己的 Web 界面，装在 IDE 的 JCEF 里；右键把文件、文件夹或选区作为引用加入 DSH 会话，回答里的文件链接会回到 IDE 打开并定位到行。非官方社区项目，与 DeepSeek 无隶属关系。引擎以当前用户身份运行，权限等同在终端里直接跑 DSH。"
         ideaVersion {
