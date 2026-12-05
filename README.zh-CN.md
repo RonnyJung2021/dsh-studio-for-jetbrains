@@ -4,10 +4,10 @@
 
 <h1 align="center">dsh-studio-for-jetbrains</h1>
 
-<p align="center"><em>将 DSH 集成至 JetBrains IDE：编辑器中的文件与选区可直接转为会话引用，会话中的文件链接亦可定位回源码。</em></p>
+<p align="center"><em>将 DeepSeek Harness（DSH）集成至 JetBrains IDE：编辑器中的文件与选区可直接转为会话引用，会话中的文件链接亦可定位回源码。</em></p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-0.1.0-blue" alt="version">
+  <img src="https://img.shields.io/badge/version-0.1.2-blue" alt="version">
   <img src="https://img.shields.io/badge/IDE-%E2%89%A5%20262-8b5cf6" alt="IDE">
   <img src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows%20%7C%20Linux-lightgrey" alt="platform">
   <img src="https://img.shields.io/badge/checks-307%20passing-brightgreen" alt="checks">

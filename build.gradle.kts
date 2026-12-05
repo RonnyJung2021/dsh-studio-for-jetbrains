@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "dev.dshstudio"
-version = "0.1.1"
+version = "0.1.2"
 
 // ---------------------------------------------------------------------------
 // Platform detection
@@ -113,11 +113,28 @@ intellijPlatform {
     pluginConfiguration {
         id = "dev.dshstudio.jetbrains"
         name = "DSH Studio"
-        version = "0.1.1"
+        version = "0.1.2"
         vendor {
             name = "ronny2021"
+            url = "https://github.com/RonnyJung2021/dsh-studio-for-jetbrains"
         }
-        description = "dsh-studio-for-jetbrains runs DeepSeek Harness (DSH) inside JetBrains IDEs. 在 JetBrains IDE 里运行 DeepSeek Harness（DSH）。面板就是 DSH 自己的 Web 界面，装在 IDE 的 JCEF 里；右键把文件、文件夹或选区作为引用加入 DSH 会话，回答里的文件链接会回到 IDE 打开并定位到行。非官方社区项目，与 DeepSeek 无隶属关系。引擎以当前用户身份运行，权限等同在终端里直接跑 DSH。"
+        description = """
+            <p><b>Run DeepSeek Harness (DSH) inside JetBrains IDEs.</b> The panel is DSH's own web UI, embedded in the IDE; files, folders and selections in the editor become chat references, and file links in the answer open back in the IDE at the exact line.</p>
+            <p>在 JetBrains IDE 里运行 DeepSeek Harness（DSH）。</p>
+            <ul>
+              <li>面板即 DSH 自带的 Web 界面，运行在 IDE 的 JCEF 里，不重画界面。</li>
+              <li>右键把文件、文件夹或选区加入当前会话或新会话，同一批内的重复项自动去掉。</li>
+              <li>回答里的文件链接点开即回到 IDE 并定位到行，外部链接默认先确认。</li>
+              <li>多个 JetBrains 与 VS Code 窗口共享同一个引擎，先启动者持有、后者接管。</li>
+              <li>单个 jar，无原生库、无内置运行时，macOS / Windows / Linux 通用。</li>
+            </ul>
+            <p><b>Requirements:</b> IDE 2026.2 (262)+, Node 22.18+, and DSH installed locally.</p>
+            <p>非官方社区项目，与 DeepSeek 无隶属关系。引擎以当前用户身份运行，权限等同在终端里直接跑 DSH。</p>
+        """.trimIndent()
+        changeNotes = """
+            <p><b>Right-stripe launcher.</b> A DSH icon in the right tool-window stripe opens the panel tab and closes the stripe window it was given.</p>
+            <p>右侧工具窗栏新增 DSH 图标入口，点击效果与点击状态栏 DSH-Studio 一致。</p>
+        """.trimIndent()
         ideaVersion {
             sinceBuild = "262"
             untilBuild = "262.*"
