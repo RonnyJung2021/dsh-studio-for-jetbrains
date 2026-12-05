@@ -31,7 +31,7 @@ File paths in a DSH answer are clickable: they open in the IDE at the correspond
 
 ### Embedded DSH panel
 
-The panel is presented as an editor tab named `dsh studio` and hosts DSH's own web interface. Closing the tab only hides the panel; the engine keeps running, and the `DSH-Studio` item in the status bar restores it. The project name and the current state are in its tooltip.
+The panel is presented as an editor tab named `dsh studio` and hosts DSH's own web interface. Closing the tab only hides the panel; the engine keeps running, and the `DSH-Studio` item in the status bar restores it. The project name and the current state are in its tooltip. The DSH icon in the right tool-window stripe opens the same tab and dismisses the window it was given.
 
 ### Shared engine
 

@@ -36,6 +36,15 @@
                     secondary="true"
                     factoryClass="dev.dshstudio.jetbrains.ui.DshLogToolWindowFactory"/>
 
+        <!-- Right-stripe launcher: the stripe button opens the editor-tab panel and hides itself. -->
+        <toolWindow id="DshLauncher"
+                    anchor="right"
+                    secondary="true"
+                    icon="/icons/dshToolWindow.svg"
+                    factoryClass="dev.dshstudio.jetbrains.ui.DshLauncherToolWindowFactory"
+                    canCloseContents="false"
+                    doNotActivateOnStart="true"/>
+
         <statusBarWidgetFactory id="DshStatus"
                                 implementation="dev.dshstudio.jetbrains.ui.DshStatusBarWidgetFactory"/>
 

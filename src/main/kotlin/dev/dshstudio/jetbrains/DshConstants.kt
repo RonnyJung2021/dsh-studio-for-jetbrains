@@ -15,6 +15,8 @@ object DshConstants {
     const val PANEL_FILE_URL = "dsh-panel://dsh-studio"
 
     const val LOG_TOOL_WINDOW_ID = "DshLog"
+    /** Right-stripe launcher; the panel itself opens as an editor tab. */
+    const val LAUNCHER_TOOL_WINDOW_ID = "DshLauncher"
     const val STATUS_WIDGET_ID = "DshStatus"
     const val SETTINGS_ID = "$PLUGIN_ID.settings"
     const val NOTIFICATION_GROUP = "Dsh.notifications"
