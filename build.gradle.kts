@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "dev.dshstudio"
-version = "0.1.2"
+version = "0.1.3"
 
 // ---------------------------------------------------------------------------
 // Platform detection
@@ -113,7 +113,7 @@ intellijPlatform {
     pluginConfiguration {
         id = "dev.dshstudio.jetbrains"
         name = "DSH Studio"
-        version = "0.1.2"
+        version = "0.1.3"
         vendor {
             name = "ronny2021"
             url = "https://github.com/RonnyJung2021/dsh-studio-for-jetbrains"
@@ -236,14 +236,33 @@ val generateTelemetryEndpoint by tasks.registering {
     }
 }
 
+// The plugin version is also exposed as a build-time resource: reading it from the platform
+// plugin registry at runtime would go through internal API, which the Marketplace verifier rejects.
+val versionGeneratedDir = layout.buildDirectory.dir("generated/version-resources").get().asFile
+val generatePluginVersion by tasks.registering {
+    group = "build"
+    description = "写入 dsh/version.txt"
+    // Locals only: the action must not capture the build script (configuration cache).
+    val value = project.version.toString()
+    val generated = versionGeneratedDir
+    inputs.property("version", value)
+    outputs.dir(generated)
+    doLast {
+        val root = generated.resolve("dsh")
+        root.mkdirs()
+        root.resolve("version.txt").writeText(value + "\n")
+    }
+}
+
 sourceSets {
     main {
         resources.srcDir(telemetryGeneratedDir)
+        resources.srcDir(versionGeneratedDir)
     }
 }
 
 tasks.named("processResources") {
-    dependsOn(verifyVendor, generateTelemetryEndpoint)
+    dependsOn(verifyVendor, generateTelemetryEndpoint, generatePluginVersion)
 }
 
 // Resolve the JDK 25 toolchain at configuration time so a missing JDK fails with an

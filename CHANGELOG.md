@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 0.1.3 — 2026-12-08
+
+- 修复插件市场校验：去掉内部 API 调用。插件版本改为构建期资源注入，不再读取 `PluginManagerCore`。
+- 面板与状态栏触发动作改用 `ActionManager.tryToExecute`，不再自建 `DataContext`、不再直接调用 `actionPerformed`。
+- 官方 Plugin Verifier 复验：内部 API、不可扩展接口、仅可覆写调用三类违规清零。
+
 ## 0.1.2 — 2026-12-05
 
 - 补充插件市场元数据：关键词、结构化描述与变更说明，提升搜索命中。

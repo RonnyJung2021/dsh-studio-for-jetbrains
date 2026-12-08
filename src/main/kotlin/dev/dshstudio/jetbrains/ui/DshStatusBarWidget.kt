@@ -3,9 +3,6 @@ package dev.dshstudio.jetbrains.ui
 import com.intellij.icons.AllIcons
 import com.intellij.ide.trustedProjects.TrustedProjects
 import com.intellij.openapi.actionSystem.ActionManager
-import com.intellij.openapi.actionSystem.AnActionEvent
-import com.intellij.openapi.actionSystem.CommonDataKeys
-import com.intellij.openapi.actionSystem.DataContext
 import com.intellij.openapi.components.service
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.wm.CustomStatusBarWidget
@@ -64,11 +61,8 @@ class DshStatusBarWidget(private val project: Project) : CustomStatusBarWidget {
         created.addMouseListener(object : MouseAdapter() {
             override fun mouseClicked(e: MouseEvent) {
                 val action = ActionManager.getInstance().getAction("Dsh.OpenPanel") ?: return
-                val context: DataContext = object : DataContext {
-                    override fun getData(dataId: String): Any? =
-                        if (CommonDataKeys.PROJECT.name == dataId) project else null
-                }
-                action.actionPerformed(AnActionEvent.createFromAnAction(action, null, "DshStatus", context))
+                // Component-derived context supplies CommonDataKeys.PROJECT; see DshPanel.runAction.
+                ActionManager.getInstance().tryToExecute(action, e, created, "DshStatus", true)
             }
         })
         label = created

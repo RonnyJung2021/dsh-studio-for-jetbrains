@@ -4,9 +4,6 @@ import com.google.gson.JsonObject
 import com.intellij.icons.AllIcons
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.actionSystem.ActionManager
-import com.intellij.openapi.actionSystem.AnActionEvent
-import com.intellij.openapi.actionSystem.CommonDataKeys
-import com.intellij.openapi.actionSystem.DataContext
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.components.service
 import com.intellij.openapi.project.Project
@@ -246,11 +243,10 @@ class DshPanel(
             "[host] panel action=" + actionId + " found=" + (action != null),
         )
         if (action == null) return
-        val context: DataContext = object : DataContext {
-            override fun getData(dataId: String): Any? =
-                if (CommonDataKeys.PROJECT.name == dataId) project else null
-        }
-        action.actionPerformed(AnActionEvent.createFromAnAction(action, null, "DshPanel", context))
+        // Public execution path: the event context is derived from the panel, which lives in the
+        // project frame, so actions still see CommonDataKeys.PROJECT. Hand-building a DataContext
+        // would override its internal getData(String) and fail the Marketplace verifier.
+        ActionManager.getInstance().tryToExecute(action, null, this, "DshPanel", true)
     }
 
 
@@ -275,11 +271,14 @@ class DshPanel(
             DshState.FAILED -> DshMessages.get("badge.failed")
             DshState.STOPPING -> DshMessages.get("badge.stopping")
         }
-        val suffix = when {
-            state == DshState.READY && session.shared -> " · " + DshMessages.get("badge.reused")
-            state == DshState.READY && !session.pageAnnounced -> " · " + DshMessages.get("badge.unresponsive")
-            else -> ""
-        }
+        // The shared-engine marker is deliberately not appended here: the panel title row keeps a
+        // single status word, and the status bar widget still reports the shared engine.
+        val suffix =
+            if (state == DshState.READY && !session.pageAnnounced) {
+                " · " + DshMessages.get("badge.unresponsive")
+            } else {
+                ""
+            }
         badge.text = badgeText + suffix
         badge.toolTipText = "DSH · " + badgeText
         badge.icon = iconFor(state)

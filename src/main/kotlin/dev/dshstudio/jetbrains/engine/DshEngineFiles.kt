@@ -4,10 +4,9 @@ import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
-import com.intellij.ide.plugins.PluginManagerCore
 import com.intellij.openapi.application.PathManager
 import com.intellij.openapi.diagnostic.Logger
-import com.intellij.openapi.extensions.PluginId
+import dev.dshstudio.jetbrains.DshBuildInfo
 import dev.dshstudio.jetbrains.DshConstants
 import dev.dshstudio.jetbrains.log.DshLogLevel
 import dev.dshstudio.jetbrains.log.DshLogService
@@ -359,10 +358,7 @@ class DshHome(
         private val PAGE_FILES = listOf("package.json", "lib/index.js", "lib/client.js")
         private val TELEMETRY_FILES = listOf("package.json", "lib/index.js")
 
-        fun pageVersion(): String =
-            runCatching {
-                PluginManagerCore.getPlugin(PluginId.getId(DshConstants.PLUGIN_ID))?.version
-            }.getOrNull() ?: "0.0.0"
+        fun pageVersion(): String = DshBuildInfo.version()
 
         fun isPidAlive(pid: Long): Boolean {
             if (pid <= 0) return false
