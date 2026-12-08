@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "dev.dshstudio"
-version = "0.1.3"
+version = "0.1.4"
 
 // ---------------------------------------------------------------------------
 // Platform detection
@@ -113,7 +113,7 @@ intellijPlatform {
     pluginConfiguration {
         id = "dev.dshstudio.jetbrains"
         name = "DSH Studio"
-        version = "0.1.3"
+        version = "0.1.4"
         vendor {
             name = "ronny2021"
             url = "https://github.com/RonnyJung2021/dsh-studio-for-jetbrains"
