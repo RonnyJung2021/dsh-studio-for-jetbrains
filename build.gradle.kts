@@ -132,8 +132,9 @@ intellijPlatform {
             <p>非官方社区项目，与 DeepSeek 无隶属关系。引擎以当前用户身份运行，权限等同在终端里直接跑 DSH。</p>
         """.trimIndent()
         changeNotes = """
-            <p><b>Right-stripe launcher.</b> A DSH icon in the right tool-window stripe opens the panel tab and closes the stripe window it was given.</p>
-            <p>右侧工具窗栏新增 DSH 图标入口，点击效果与点击状态栏 DSH-Studio 一致。</p>
+            <p><b>中文 README 成为主版本。</b>主文档改为中文，英文移至 <code>README.en.md</code>；新增项目锁定、面板入口、项目树引用、文件链接回跳、选区行号与面板布局六张功能截图，图片使用 GitHub 绝对地址。</p>
+            <p>面板状态徽标在共享引擎下只显示「运行中」，共享信息仍由状态栏呈现。</p>
+            <p><b>Marketplace verifier clean.</b> The plugin version comes from a generated resource instead of <code>PluginManagerCore</code>, and panel/status-bar actions go through <code>ActionManager.tryToExecute</code>, removing internal API usage.</p>
         """.trimIndent()
         ideaVersion {
             sinceBuild = "262"
